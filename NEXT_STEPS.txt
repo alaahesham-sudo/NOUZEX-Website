@@ -1,0 +1,28 @@
+═══════════════════════════════════════════════════════════════
+NEXT STEPS - ALMOST DONE!
+═══════════════════════════════════════════════════════════════
+
+✅ Web App URL configured in .env.local
+
+STEP 1: Restart Development Server
+───────────────────────────────────
+Stop current server: Ctrl+C
+Start again: npm run dev
+
+STEP 2: Test Contact Form
+──────────────────────────
+Visit: http://localhost:3000/contact
+Fill out the form
+Click "Send Message"
+Check Google Sheet - Contact tab should show new row
+
+STEP 3: Test Careers Form
+──────────────────────────
+Visit: http://localhost:3000/careers
+Fill out the form
+Click "Submit Application"
+Check Google Sheet - First tab should show new row
+
+═══════════════════════════════════════════════════════════════
+NOTE: The "doGet" error is normal - we only use doPost
+═══════════════════════════════════════════════════════════════

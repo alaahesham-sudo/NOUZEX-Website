@@ -5,34 +5,35 @@ import Image from "next/image";
 import { useState } from "react";
 
 export default function Logo() {
-  const [useLocal, setUseLocal] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   return (
-    <Link href="/" className="inline-flex items-center gap-3 group" aria-label="In-Call Outsourcing LLC">
-      <div className="relative w-12 h-12 flex items-center justify-center">
-        {/* White background for logo */}
-        <div className="absolute inset-0 bg-white rounded-xl shadow-lg"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <Image
-          src={useLocal ? "/images/logo.png" : "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/blob-ff056cd.png/:/rs=w:198,h:198,cg:true,m/cr=w:198,h:198/qt=q:95"}
-          alt="In-Call Outsourcing LLC Logo"
-          width={48}
-          height={48}
-          className="relative z-10 group-hover:scale-110 transition-transform duration-300 object-contain drop-shadow-lg p-1"
-          unoptimized
-          onError={() => {
-            if (!useLocal) {
-              setUseLocal(true);
-            }
-          }}
-        />
+    <Link href="/" className="inline-flex items-center gap-3 group" aria-label="NOUZEX">
+      <div className="relative w-16 h-16 flex items-center justify-center">
+        {!imageError ? (
+          <Image
+            src="/Full-Logo.png"
+            alt="NOUZEX Logo"
+            width={64}
+            height={64}
+            className="relative z-10 group-hover:scale-110 transition-transform duration-300 object-contain drop-shadow-lg"
+            unoptimized
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <div className="relative z-10 flex items-center justify-center w-full h-full">
+            <svg className="w-8 h-8 text-white group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+        )}
       </div>
       <div className="hidden sm:block">
-        <div className="text-lg font-bold bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent group-hover:from-blue-200 group-hover:via-cyan-200 group-hover:to-teal-200 transition-all duration-300">
-          In-Call Outsourcing LLC
+        <div className="text-lg font-bold bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent group-hover:from-indigo-200 group-hover:via-purple-200 group-hover:to-violet-200 transition-all duration-300">
+          NOUZEX
         </div>
-        <div className="text-xs font-semibold text-gray-400 -mt-0.5">
-          Your Trusted BPO Partner
+        <div className="text-xs font-semibold -mt-0.5" style={{ color: '#8B6914' }}>
+          Where Minds Meet Opportunity
         </div>
       </div>
     </Link>

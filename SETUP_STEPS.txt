@@ -1,0 +1,21 @@
+QUICK SETUP STEPS:
+
+1. Open the Google Sheet: https://docs.google.com/spreadsheets/d/1jCLFojB5cWM8_8e-Nigg-fZLzlgPcqFduysd-Q2-4xg/edit
+
+2. Extensions → Apps Script
+
+3. Delete default code, paste contents of GOOGLE_APPS_SCRIPT.js
+
+4. Deploy → New deployment → Web app
+   - Execute as: Me
+   - Who has access: Anyone
+   - Deploy → Copy the Web App URL
+
+5. Create .env.local in project root:
+   GOOGLE_SCRIPT_URL=YOUR_WEB_APP_URL_HERE
+
+6. Restart dev server
+
+7. Test forms at /contact and /careers
+
+Done!

@@ -34,6 +34,6 @@ Deployed on Netlify with automatic deployments from GitHub.
 
 ## Contact
 
-- Email: Info@incalloutsourcing.com
-- Phone: 1(209)-251-4546
-- Address: 30 N Gould St Ste 32964, Sheridan, Wyoming 82801
+- Email: Info@nouzex.com
+- Phone: +201007711574
+- Address: Cairo, Egypt

@@ -91,6 +91,14 @@ export default function Careers() {
       newErrors.experience = 'Please select your experience level';
     }
 
+    if (!formData.get('country') || (formData.get('country') as string).trim() === '') {
+      newErrors.country = 'Country is required';
+    }
+
+    if (!formData.get('hearAboutUs') || formData.get('hearAboutUs') === '') {
+      newErrors.hearAboutUs = 'Please select how you heard about us';
+    }
+
     if (!formData.get('coverLetter') || (formData.get('coverLetter') as string).trim() === '') {
       newErrors.coverLetter = 'Cover letter is required';
     }
@@ -148,17 +156,19 @@ export default function Careers() {
     try {
       const resumeLink = formData.get('resumeLink') as string;
       
-      const response = await fetch('/api/submit-career', {
+      const response = await fetch('/api/careers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fullName: formData.get('fullName'),
-          phone: formData.get('phone'),
+          name: formData.get('fullName'),
           email: formData.get('email'),
-          position: formData.get('position'),
+          phone: formData.get('phone'),
+          jobTitle: formData.get('position'),
           experience: formData.get('experience'),
-          coverLetter: formData.get('coverLetter'),
+          country: formData.get('country'),
+          hearAboutUs: formData.get('hearAboutUs'),
           resumeLink: resumeLink,
+          coverLetter: formData.get('coverLetter'),
         }),
       });
       
@@ -208,39 +218,41 @@ export default function Careers() {
       <Header />
       <main className="grow">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 via-indigo-950 to-slate-950"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_70%)]"></div>
+        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden bg-black">
+          <div className="absolute inset-0">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+          </div>
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 w-full">
             <div className="text-center" data-aos="zoom-y-out">
               <h1 className="mb-6 text-5xl font-bold md:text-6xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                  We're Hiring!
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 via-violet-300 to-indigo-400 bg-clip-text text-transparent">
+                  Join Our Team
                 </span>
               </h1>
-              <h2 className="mb-4 text-3xl font-bold text-gray-50">Join Our Family</h2>
+              <h2 className="mb-4 text-3xl font-bold text-gray-50">Help Us Connect Minds With Opportunities</h2>
               <p className="mx-auto max-w-2xl text-lg text-gray-300 font-medium leading-relaxed">
-                If you're interested in one of our open positions at ICO, start by applying here and sharing your resume link.
+                Be part of the revolution in talent acquisition. If you're passionate about connecting exceptional talent with transformative opportunities, we'd love to hear from you. Start by applying here and sharing your resume link.
               </p>
             </div>
           </div>
         </section>
 
         {/* Benefits Section */}
-        <section className="relative py-12 bg-gradient-to-b from-slate-950 via-blue-950/20 to-slate-950">
+        <section className="relative py-12 bg-black via-blue-950/20 to-slate-950">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className="group p-6 rounded-xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-300 hover:scale-105"
+                  className="group p-6 rounded-xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-indigo-500/50 hover:shadow-indigo-500/20 transition-all duration-300 hover:scale-105"
                   data-aos="zoom-y-out"
                   data-aos-delay={index * 50}
                 >
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/25 to-cyan-500/25 border border-blue-500/30 flex items-center justify-center text-cyan-400 mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     {benefit.icon}
                   </div>
-                  <h3 className="text-base font-bold text-gray-50 group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-base font-bold text-gray-50 group-hover:text-indigo-400 transition-colors">
                     {benefit.title}
                   </h3>
                 </div>
@@ -250,11 +262,11 @@ export default function Careers() {
         </section>
 
         {/* Application Form Section */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 to-blue-950/20">
+        <section className="relative py-20 bg-black to-blue-950/20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <div className="text-center mb-12" data-aos="zoom-y-out">
               <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent">
                   Apply Now
                 </span>
               </h2>
@@ -295,7 +307,7 @@ export default function Careers() {
             >
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Full Name <span className="text-cyan-400">*</span>
+                  Full Name <span className="text-indigo-400">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -303,7 +315,7 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.fullName 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   placeholder="Enter your full name"
                   required
@@ -315,7 +327,7 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Phone Number <span className="text-cyan-400">*</span>
+                  Phone Number <span className="text-indigo-400">*</span>
                 </label>
                 <input 
                   type="tel" 
@@ -323,7 +335,7 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.phone 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   placeholder="Enter your phone number"
                   required
@@ -335,7 +347,7 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Email <span className="text-cyan-400">*</span>
+                  Email <span className="text-indigo-400">*</span>
                 </label>
                 <input 
                   type="email" 
@@ -343,7 +355,7 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.email 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   placeholder="Enter your email"
                   required
@@ -355,7 +367,7 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Desired Position / Job Role <span className="text-cyan-400">*</span>
+                  Desired Position / Job Role <span className="text-indigo-400">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -363,9 +375,9 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.position 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
-                  placeholder="e.g., Telemarketing Agent, Team Leader, Customer Support"
+                  placeholder="e.g., Talent Acquisition Specialist, Recruiter, HR Manager, Sourcing Specialist"
                   required
                 />
                 {errors.position && (
@@ -375,14 +387,14 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Years of Experience <span className="text-cyan-400">*</span>
+                  Years of Experience <span className="text-indigo-400">*</span>
                 </label>
                 <select 
                   name="experience"
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.experience 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   required
                 >
@@ -399,7 +411,52 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Cover Letter / Message <span className="text-cyan-400">*</span>
+                  Country <span className="text-indigo-400">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  name="country"
+                  className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                    errors.country 
+                      ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
+                  }`}
+                  placeholder="Enter your country"
+                  required
+                />
+                {errors.country && (
+                  <p className="text-sm text-red-400 font-medium">{errors.country}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-sm font-bold text-gray-100">
+                  How did you hear about us? <span className="text-indigo-400">*</span>
+                </label>
+                <select 
+                  name="hearAboutUs"
+                  className={`w-full rounded-xl border px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                    errors.hearAboutUs 
+                      ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
+                  }`}
+                  required
+                >
+                  <option value="">Select an option</option>
+                  <option value="Google Search">Google Search</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Other">Other</option>
+                </select>
+                {errors.hearAboutUs && (
+                  <p className="text-sm text-red-400 font-medium">{errors.hearAboutUs}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-sm font-bold text-gray-100">
+                  Cover Letter / Message <span className="text-indigo-400">*</span>
                   <span className="text-xs font-normal text-gray-400 ml-2">(Tell us about yourself and why you're interested)</span>
                 </label>
                 <textarea 
@@ -408,7 +465,7 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 resize-none ${
                     errors.coverLetter 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   placeholder="Tell us about your background, skills, and why you'd be a great fit for our team"
                   required
@@ -420,7 +477,7 @@ export default function Careers() {
 
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-100">
-                  Resume Link <span className="text-cyan-400">*</span>
+                  Resume Link <span className="text-indigo-400">*</span>
                   <span className="text-xs font-normal text-gray-400 ml-2">(Share a link to your resume from Google Drive, Dropbox, etc.)</span>
                 </label>
                 <input 
@@ -429,7 +486,7 @@ export default function Careers() {
                   className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                     errors.resumeLink 
                       ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                      : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                      : 'border-slate-700 bg-slate-900/50 focus:border-indigo-500 focus:ring-indigo-500/50'
                   }`}
                   placeholder="https://drive.google.com/file/d/... or https://dropbox.com/..."
                   required
@@ -447,7 +504,7 @@ export default function Careers() {
                 <button 
                   type="submit" 
                   disabled={isSubmitting}
-                  className="btn w-full bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 text-white shadow-xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300 py-4 rounded-xl font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="btn w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 transition-all duration-300 py-4 rounded-xl font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </button>

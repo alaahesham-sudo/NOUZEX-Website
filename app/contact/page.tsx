@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import Header from "@/components/ui/header";
 import Footer from "@/components/ui/footer";
+import EgyptFlag from "@/components/ui/egypt-flag";
+import USAFlag from "@/components/ui/usa-flag";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 const contactMethods = [
   {
-    title: "Address",
-    value: "30 N Gould St Ste 32964, Sheridan, Wyoming 82801",
+    title: "Locations",
+    value: "Cairo, Egypt",
+    value2: "USA, FL",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -17,27 +20,28 @@ const contactMethods = [
       </svg>
     ),
     link: "#",
-    isFlag: true
+    isFlag: true,
+    isDualLocation: true
   },
   {
     title: "Email",
-    value: "Info@incalloutsourcing.com",
+    value: "Info@nouzex.com",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
     ),
-    link: "mailto:Info@incalloutsourcing.com"
+    link: "mailto:Info@nouzex.com"
   },
   {
     title: "Phone",
-    value: "1(209)-251-4546",
+    value: "+201007711574",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
       </svg>
     ),
-    link: "tel:12092514546"
+    link: "tel:+201007711574"
   },
   {
     title: "Business Hours",
@@ -52,13 +56,14 @@ const contactMethods = [
 ];
 
 const serviceOptions = [
-  "Sales & Revenue Generation Services",
-  "Lead Generation & Data Services",
-  "Healthcare & DME Specialized Services",
-  "Customer Support & Experience Management",
-  "Remote Workforce & Outsourcing Solutions",
-  "Business Process Outsourcing (BPO)",
-  "Campaign Outsourcing",
+  "AI-Powered Candidate Screening",
+  "Rapid Talent Placement",
+  "Cross-Industry Talent Acquisition",
+  "Global Talent Network",
+  "Strategic Talent Consulting",
+  "Specialized Recruitment Programs",
+  "Executive & C-Level Search",
+  "Diversity & Inclusion Hiring",
   "General Inquiry",
   "Other"
 ];
@@ -81,22 +86,8 @@ export default function Contact() {
   const validateForm = (formData: FormData): { [key: string]: string } => {
     const newErrors: { [key: string]: string } = {};
 
-    if (!formData.get('organizationName') || (formData.get('organizationName') as string).trim() === '') {
-      newErrors.organizationName = 'Organization name is required';
-    }
-
-    if (!formData.get('reason') || (formData.get('reason') as string).trim() === '') {
-      newErrors.reason = 'Reason for inquiry is required';
-    }
-
-    const contactNumber = formData.get('contactNumber') as string;
-    if (!contactNumber || contactNumber.trim() === '') {
-      newErrors.contactNumber = 'Contact number is required';
-    } else {
-      const phoneDigits = contactNumber.replace(/\D/g, '');
-      if (phoneDigits.length < 10) {
-        newErrors.contactNumber = 'Please enter a valid contact number (at least 10 digits)';
-      }
+    if (!formData.get('name') || (formData.get('name') as string).trim() === '') {
+      newErrors.name = 'Name is required';
     }
 
     const email = formData.get('email') as string;
@@ -109,18 +100,34 @@ export default function Contact() {
       }
     }
 
-    if (!formData.get('message') || (formData.get('message') as string).trim() === '') {
-      newErrors.message = 'Message is required';
+    if (!formData.get('company') || (formData.get('company') as string).trim() === '') {
+      newErrors.company = 'Company is required';
     }
 
-    // Validate attachment link if provided (optional field)
-    const attachmentLink = formData.get('attachmentLink') as string;
-    if (attachmentLink && attachmentLink.trim() !== '') {
-      try {
-        new URL(attachmentLink);
-      } catch {
-        newErrors.attachmentLink = 'Please enter a valid URL';
+    const phone = formData.get('phone') as string;
+    if (!phone || phone.trim() === '') {
+      newErrors.phone = 'Phone is required';
+    } else {
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 10) {
+        newErrors.phone = 'Please enter a valid phone number (at least 10 digits)';
       }
+    }
+
+    if (!formData.get('country') || (formData.get('country') as string).trim() === '') {
+      newErrors.country = 'Country is required';
+    }
+
+    if (!formData.get('hearAboutUs') || formData.get('hearAboutUs') === '') {
+      newErrors.hearAboutUs = 'Please select how you heard about us';
+    }
+
+    if (!formData.get('serviceReason') || formData.get('serviceReason') === '') {
+      newErrors.serviceReason = 'Service/Reason is required';
+    }
+
+    if (!formData.get('message') || (formData.get('message') as string).trim() === '') {
+      newErrors.message = 'Message is required';
     }
 
     return newErrors;
@@ -162,17 +169,19 @@ export default function Contact() {
     try {
       const attachmentLink = formData.get('attachmentLink') as string;
       
-      const response = await fetch('/api/submit-contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          organizationName: formData.get('organizationName'),
-          reason: formData.get('reason'),
-          contactNumber: formData.get('contactNumber'),
+          name: formData.get('name'),
           email: formData.get('email'),
+          company: formData.get('company'),
+          phone: formData.get('phone'),
+          country: formData.get('country'),
+          hearAboutUs: formData.get('hearAboutUs'),
+          department: formData.get('department') || '',
+          serviceReason: formData.get('serviceReason'),
           message: formData.get('message'),
-          attachments: attachmentLink || '',
-          newsletter: formData.get('newsletter') === 'on',
         }),
       });
       
@@ -219,37 +228,39 @@ export default function Contact() {
       <Header />
       <main className="grow">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 via-indigo-950 to-slate-950"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_70%)]"></div>
+        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden bg-black">
+          <div className="absolute inset-0">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+          </div>
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 w-full">
             <div className="text-center" data-aos="zoom-y-out">
               <h1 className="mb-6 text-5xl font-bold md:text-6xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                  Let's Embark
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 via-violet-300 to-indigo-400 bg-clip-text text-transparent">
+                  Connect With Us
                 </span>
               </h1>
               <p className="mb-4 text-2xl font-medium text-gray-100">
-                "Connect with Us and Let's Transform Your Business Together!"
+                "Connect with Us and Let's Find the Right Minds for Your Organization!"
               </p>
-              <p className="text-lg font-semibold italic text-cyan-400">
-                "Your Efforts Are Always Appreciated"
+              <p className="text-lg font-semibold italic" style={{ color: '#8B6914' }}>
+                "Where Minds Meet Opportunity"
               </p>
             </div>
           </div>
         </section>
 
         {/* Contact Info & Form Section */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 via-blue-950/20 to-slate-950">
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-10 lg:grid-cols-2">
               {/* Contact Information Card */}
               <div 
-                className="space-y-8 rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-2xl p-8 hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-500"
+                className="space-y-8 rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-2xl p-8 hover:border-[#8B6914]/50 hover:shadow-[#8B6914]/20 transition-all duration-500"
                 data-aos="fade-right"
               >
                 <div>
-                  <h2 className="mb-2 text-3xl font-bold text-gray-50">In-Call Outsourcing LLC</h2>
+                  <h2 className="mb-2 text-3xl font-bold text-gray-50">NOUZEX</h2>
                   <p className="text-gray-400 font-medium">Get in touch with us</p>
                 </div>
                 
@@ -257,30 +268,26 @@ export default function Contact() {
                   {contactMethods.map((method, index) => (
                     <div
                       key={index}
-                      className="group flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-700/30 hover:border-cyan-500/30 hover:bg-slate-800/50 transition-all duration-300"
+                      className="group flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-700/30 hover:border-[#8B6914]/30 hover:bg-slate-800/50 transition-all duration-300"
                     >
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/25 to-cyan-500/25 border border-blue-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <div className={`${method.isFlag && method.isDualLocation ? 'w-auto px-3 py-2' : 'w-12 h-12'} rounded-lg bg-gradient-to-br from-[#8B6914]/25 to-[#7A5A0F]/25 border border-[#8B6914]/30 flex items-center justify-center text-[#8B6914] flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                         {method.isFlag ? (
-                          <svg width="24" height="16" viewBox="0 0 20 14" className="flex-shrink-0">
-                            <rect width="20" height="14" fill="#B22234"/>
-                            <g fill="#fff">
-                              <rect width="20" height="1.08"/>
-                              <rect y="2.16" width="20" height="1.08"/>
-                              <rect y="4.32" width="20" height="1.08"/>
-                              <rect y="6.48" width="20" height="1.08"/>
-                              <rect y="8.64" width="20" height="1.08"/>
-                              <rect y="10.8" width="20" height="1.08"/>
-                              <rect y="12.96" width="20" height="1.08"/>
-                            </g>
-                            <rect width="8" height="7.56" fill="#3C3B6E"/>
-                            <g fill="#fff" fontSize="0.5" fontFamily="serif">
-                              {[...Array(50)].map((_, i) => {
-                                const row = Math.floor(i / 6);
-                                const col = i % 6;
-                                return <circle key={i} cx={0.6 + col * 1.17} cy={0.6 + row * 0.97} r="0.15"/>;
-                              })}
-                            </g>
-                          </svg>
+                          method.isDualLocation ? (
+                            <div className="flex flex-row gap-2 items-center justify-center">
+                              <svg className="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                              </svg>
+                            </div>
+                          ) : (
+                            <svg width="24" height="16" viewBox="0 0 20 14" className="flex-shrink-0">
+                              <rect width="20" height="14" fill="#ce1126"/>
+                              <rect y="5.33" width="20" height="3.33" fill="#fff"/>
+                              <rect y="10.67" width="20" height="3.33" fill="#000"/>
+                              <path d="M6.67 7l-2-2-2 2h4z" fill="#fff"/>
+                              <circle cx="10" cy="7" r="1.33" fill="#fff"/>
+                            </svg>
+                          )
                         ) : (
                           method.icon
                         )}
@@ -289,10 +296,31 @@ export default function Contact() {
                         <h3 className="mb-1 text-sm font-bold text-gray-400 uppercase tracking-wider">
                           {method.title}
                         </h3>
-                        {method.link && method.link !== "#" ? (
+                        {method.isDualLocation ? (
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <svg className="w-4 h-4 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                              </svg>
+                              <p className="text-base text-gray-300 font-medium">
+                                {method.value}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <svg className="w-4 h-4 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                              </svg>
+                              <p className="text-base text-gray-300 font-medium">
+                                {method.value2}
+                              </p>
+                            </div>
+                          </div>
+                        ) : method.link && method.link !== "#" ? (
                           <a 
                             href={method.link}
-                            className="text-base text-cyan-400 hover:text-teal-400 transition-colors font-semibold block"
+                            className="text-base text-[#8B6914] hover:text-[#8B6914] transition-colors font-semibold block"
                           >
                             {method.value}
                           </a>
@@ -307,10 +335,10 @@ export default function Contact() {
                 </div>
 
                 <a 
-                  href="https://www.google.com/maps/place/30+N+Gould+St+Ste+32964,+Sheridan,+Wyoming+82801/@44.7977886,-106.9545719,3a,75y,257.9h,90t/data=!3m4!1e1!3m2!1saAKITXz8U9Hsh6XJm5JWPw!2e0!4m2!3m1!1s0x5335fabc2a66677f:0x8f85bd068d1afb8a?sa=X&ved=1t:3780&ictx=111" 
+                  href="https://www.google.com/maps/place/Cairo,+Egypt" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn w-full border border-slate-700 bg-slate-800/50 text-gray-100 shadow-xl hover:bg-slate-700/50 hover:border-cyan-500/50 hover:text-cyan-400 hover:scale-105 transition-all duration-300 mt-6 px-6 py-3 rounded-xl font-semibold"
+                  className="btn w-full border border-slate-700 bg-slate-800/50 text-gray-100 shadow-xl hover:bg-slate-700/50 hover:border-[#8B6914]/50 hover:text-[#8B6914] hover:scale-105 transition-all duration-300 mt-6 px-6 py-3 rounded-xl font-semibold"
                 >
                   Get Directions
                 </a>
@@ -318,7 +346,7 @@ export default function Contact() {
               
               {/* Contact Form Card */}
               <div 
-                className="rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-2xl p-8 hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-500"
+                className="rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-2xl p-8 hover:border-[#8B6914]/50 hover:shadow-[#8B6914]/20 transition-all duration-500"
                 data-aos="fade-left"
               >
                 <h3 className="mb-6 text-2xl font-bold text-gray-50">Drop us a line!</h3>
@@ -353,70 +381,27 @@ export default function Contact() {
                 <form className="space-y-5" onSubmit={handleSubmit}>
                   <div className="space-y-2">
                     <label className="block text-sm font-bold text-gray-100">
-                      Organization Name <span className="text-cyan-400">*</span>
+                      Name <span className="text-[#8B6914]">*</span>
                     </label>
                     <input 
                       type="text" 
-                      name="organizationName"
-                      placeholder="Enter organization name" 
+                      name="name"
+                      placeholder="Enter your full name" 
                       className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
-                        errors.organizationName 
+                        errors.name 
                           ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
                       }`}
                       required
                     />
-                    {errors.organizationName && (
-                      <p className="text-sm text-red-400 font-medium">{errors.organizationName}</p>
+                    {errors.name && (
+                      <p className="text-sm text-red-400 font-medium">{errors.name}</p>
                     )}
                   </div>
 
                   <div className="space-y-2">
                     <label className="block text-sm font-bold text-gray-100">
-                      Reason for Inquiry <span className="text-cyan-400">*</span>
-                    </label>
-                    <select 
-                      name="reason"
-                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
-                        errors.reason 
-                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
-                      }`}
-                      required
-                    >
-                      <option value="">Select a service or inquiry type</option>
-                      {serviceOptions.map((service, index) => (
-                        <option key={index} value={service}>{service}</option>
-                      ))}
-                    </select>
-                    {errors.reason && (
-                      <p className="text-sm text-red-400 font-medium">{errors.reason}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="block text-sm font-bold text-gray-100">
-                      Organization Contact Number <span className="text-cyan-400">*</span>
-                    </label>
-                    <input 
-                      type="tel" 
-                      name="contactNumber"
-                      placeholder="Enter contact number" 
-                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
-                        errors.contactNumber 
-                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
-                      }`}
-                      required
-                    />
-                    {errors.contactNumber && (
-                      <p className="text-sm text-red-400 font-medium">{errors.contactNumber}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="block text-sm font-bold text-gray-100">
-                      Email <span className="text-cyan-400">*</span>
+                      Email <span className="text-[#8B6914]">*</span>
                     </label>
                     <input 
                       type="email" 
@@ -425,7 +410,7 @@ export default function Contact() {
                       className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
                         errors.email 
                           ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
                       }`}
                       required
                     />
@@ -436,7 +421,134 @@ export default function Contact() {
 
                   <div className="space-y-2">
                     <label className="block text-sm font-bold text-gray-100">
-                      Message <span className="text-cyan-400">*</span>
+                      Company <span className="text-[#8B6914]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      name="company"
+                      placeholder="Enter company name" 
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.company 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                      required
+                    />
+                    {errors.company && (
+                      <p className="text-sm text-red-400 font-medium">{errors.company}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      Phone <span className="text-[#8B6914]">*</span>
+                    </label>
+                    <input 
+                      type="tel" 
+                      name="phone"
+                      placeholder="Enter contact number" 
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.phone 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                      required
+                    />
+                    {errors.phone && (
+                      <p className="text-sm text-red-400 font-medium">{errors.phone}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      Country <span className="text-[#8B6914]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      name="country"
+                      placeholder="Enter your country" 
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.country 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                      required
+                    />
+                    {errors.country && (
+                      <p className="text-sm text-red-400 font-medium">{errors.country}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      How did you hear about us? <span className="text-[#8B6914]">*</span>
+                    </label>
+                    <select 
+                      name="hearAboutUs"
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.hearAboutUs 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                      required
+                    >
+                      <option value="">Select an option</option>
+                      <option value="Google Search">Google Search</option>
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Facebook">Facebook</option>
+                      <option value="Referral">Referral</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    {errors.hearAboutUs && (
+                      <p className="text-sm text-red-400 font-medium">{errors.hearAboutUs}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      Department
+                    </label>
+                    <input 
+                      type="text" 
+                      name="department"
+                      placeholder="Enter department (optional)" 
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.department 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                    />
+                    {errors.department && (
+                      <p className="text-sm text-red-400 font-medium">{errors.department}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      Service/Reason <span className="text-[#8B6914]">*</span>
+                    </label>
+                    <select 
+                      name="serviceReason"
+                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
+                        errors.serviceReason 
+                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
+                      }`}
+                      required
+                    >
+                      <option value="">Select a service or inquiry type</option>
+                      {serviceOptions.map((service, index) => (
+                        <option key={index} value={service}>{service}</option>
+                      ))}
+                    </select>
+                    {errors.serviceReason && (
+                      <p className="text-sm text-red-400 font-medium">{errors.serviceReason}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-gray-100">
+                      Message <span className="text-[#8B6914]">*</span>
                     </label>
                     <textarea 
                       name="message"
@@ -445,7 +557,7 @@ export default function Contact() {
                       className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 resize-none ${
                         errors.message 
                           ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
+                          : 'border-slate-700 bg-slate-900/50 focus:border-[#8B6914] focus:ring-[#8B6914]/50'
                       }`}
                       required
                     ></textarea>
@@ -454,38 +566,6 @@ export default function Contact() {
                     )}
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="block text-sm font-bold text-gray-100">
-                      Attachments Link
-                      <span className="text-xs font-normal text-gray-400 ml-2">(Optional - Share files via Google Drive, Dropbox, etc.)</span>
-                    </label>
-                    <input 
-                      type="url" 
-                      name="attachmentLink"
-                      placeholder="https://drive.google.com/folder/... or https://dropbox.com/..."
-                      className={`w-full rounded-xl border px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 text-base font-medium transition-all duration-300 ${
-                        errors.attachmentLink 
-                          ? 'border-red-500 bg-red-500/10 focus:ring-red-500/50' 
-                          : 'border-slate-700 bg-slate-900/50 focus:border-cyan-500 focus:ring-cyan-500/50'
-                      }`}
-                    />
-                    {errors.attachmentLink && (
-                      <p className="text-sm text-red-400 font-medium">{errors.attachmentLink}</p>
-                    )}
-                    <p className="text-xs text-gray-500 font-medium">Share documents, images, or files via Google Drive, Dropbox, OneDrive, or any file sharing service</p>
-                  </div>
-
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-900/50 border border-slate-700/30">
-                    <input 
-                      type="checkbox" 
-                      id="newsletter" 
-                      name="newsletter"
-                      className="mt-1 h-4 w-4 rounded border-slate-700 bg-slate-900/50 text-cyan-600 focus:ring-cyan-500 cursor-pointer" 
-                    />
-                    <label htmlFor="newsletter" className="text-sm text-gray-200 font-medium cursor-pointer">
-                      Sign up for our email list for updates, promotions, and more.
-                    </label>
-                  </div>
 
                   <div className="pt-4 border-t border-slate-700/50">
                     <p className="text-xs text-gray-500 font-medium mb-6">
@@ -495,7 +575,7 @@ export default function Contact() {
                       <button 
                         type="submit" 
                         disabled={isSubmitting}
-                        className="btn flex-1 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 text-white shadow-xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300 py-4 rounded-xl font-bold disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                        className="btn flex-1 bg-gradient-to-r from-[#7A5A0F] via-[#8B6914] to-[#7A5A0F] text-white shadow-xl shadow-[#8B6914]/30 hover:shadow-[#8B6914]/50 hover:scale-105 transition-all duration-300 py-4 rounded-xl font-bold disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                       >
                         {isSubmitting ? 'Sending...' : 'Send Message'}
                       </button>
@@ -507,7 +587,7 @@ export default function Contact() {
                           setErrors({});
                           setSubmitStatus({ type: null, message: '' });
                         }}
-                        className="btn border border-slate-700 bg-slate-800/50 text-gray-100 shadow-xl hover:bg-slate-700/50 hover:border-cyan-500/50 hover:text-cyan-400 hover:scale-105 transition-all duration-300 py-4 px-6 rounded-xl font-semibold"
+                        className="btn border border-slate-700 bg-slate-800/50 text-gray-100 shadow-xl hover:bg-slate-700/50 hover:border-[#8B6914]/50 hover:text-[#8B6914] hover:scale-105 transition-all duration-300 py-4 px-6 rounded-xl font-semibold"
                       >
                         Cancel
                       </button>

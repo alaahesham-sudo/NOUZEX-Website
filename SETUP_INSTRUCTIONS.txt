@@ -1,0 +1,62 @@
+═══════════════════════════════════════════════════════════════
+STEP-BY-STEP SETUP INSTRUCTIONS
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open Google Sheet
+──────────────────────────
+https://docs.google.com/spreadsheets/d/1jCLFojB5cWM8_8e-Nigg-fZLzlgPcqFduysd-Q2-4xg/edit
+
+STEP 2: Open Apps Script
+─────────────────────────
+Extensions → Apps Script
+
+STEP 3: Delete Default Code
+────────────────────────────
+Select all (Ctrl+A) → Delete
+
+STEP 4: Paste Script
+─────────────────────
+Copy the entire script from GOOGLE_APPS_SCRIPT.js
+Paste into the editor
+
+STEP 5: Save
+────────────
+Click Save (💾) → Name: "NOUZEX Form Handler"
+
+STEP 6: Deploy
+──────────────
+Deploy → New deployment
+Click gear icon ⚙️ → Select "Web app"
+Description: "NOUZEX v1"
+Execute as: "Me"
+Who has access: "Anyone"
+Click "Deploy"
+Copy the Web App URL
+
+STEP 7: Authorize (First Time Only)
+─────────────────────────────────────
+Click "Authorize access"
+Select your Google account
+Click "Advanced"
+Click "Go to NOUZEX Form Handler (unsafe)"
+Click "Allow"
+
+STEP 8: Create .env.local File
+───────────────────────────────
+In project root, create file: .env.local
+Add this line:
+GOOGLE_SCRIPT_URL=paste_your_web_app_url_here
+
+STEP 9: Restart Server
+──────────────────────
+Stop dev server (Ctrl+C)
+Run: npm run dev
+
+STEP 10: Test
+─────────────
+Visit: http://localhost:3000/contact
+Visit: http://localhost:3000/careers
+Submit test forms
+Check Google Sheet for new rows
+
+═══════════════════════════════════════════════════════════════

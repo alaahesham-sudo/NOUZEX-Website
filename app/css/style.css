@@ -223,7 +223,7 @@ body > div[id*="next"][style*="position: fixed"] {
   pointer-events: none !important;
 }
 
-/* Professional BPO-themed animations */
+/* Professional Talent Acquisition animations */
 @keyframes mesh-1 {
   0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
   33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.4; }
@@ -324,7 +324,7 @@ body > div[id*="next"][style*="position: fixed"] {
 }
 
 /* ============================================
-   PROFESSIONAL BPO ANIMATIONS - WEBSITE WIDE
+   PROFESSIONAL TALENT ACQUISITION ANIMATIONS - WEBSITE WIDE
    ============================================ */
 
 /* Business Growth & Data Processing Animations */
@@ -795,6 +795,36 @@ html {
 /* Add continuous animations to cards on page load */
 .group:hover .animate-pulse-glow {
   animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Flag waving animation */
+@keyframes flag-wave {
+  0%, 100% { 
+    transform: perspective(100px) rotateY(0deg) rotateZ(0deg); 
+  }
+  25% { 
+    transform: perspective(100px) rotateY(5deg) rotateZ(1deg); 
+  }
+  50% { 
+    transform: perspective(100px) rotateY(0deg) rotateZ(0deg); 
+  }
+  75% { 
+    transform: perspective(100px) rotateY(-5deg) rotateZ(-1deg); 
+  }
+}
+
+@keyframes flag-shimmer {
+  0% { 
+    transform: translateX(-100%); 
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% { 
+    transform: translateX(100%); 
+    opacity: 0;
+  }
 }
 
 /* Make icons continuously animate */

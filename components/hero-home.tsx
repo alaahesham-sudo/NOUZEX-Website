@@ -1,96 +1,158 @@
 import Image from "next/image";
-import PageIllustration from "@/components/page-illustration";
 
 export default function HeroHome() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Darker elegant gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 via-indigo-950 to-slate-950"></div>
-      
-      {/* Animated gradient mesh background */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(59,130,246,0.3),transparent_50%)] animate-mesh-1"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(14,165,233,0.25),transparent_50%)] animate-mesh-2"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(20,184,166,0.2),transparent_60%)] animate-mesh-3"></div>
+    <section className="relative min-h-[95vh] flex items-center overflow-hidden bg-black">
+      {/* Modern geometric background */}
+      <div className="absolute inset-0">
+        {/* Large gradient orbs */}
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-violet-600/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-violet-600/15 via-purple-600/15 to-indigo-600/15 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2"></div>
+        
+        {/* Grid pattern overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        
+        {/* Animated lines */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent"></div>
+          <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"></div>
+          <div className="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent"></div>
+        </div>
       </div>
-      
-      {/* Professional connection lines animation */}
-      <div className="absolute inset-0 overflow-hidden opacity-20">
-        <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(59,130,246,0.4)" stopOpacity="0" />
-              <stop offset="50%" stopColor="rgba(14,165,233,0.6)" stopOpacity="1" />
-              <stop offset="100%" stopColor="rgba(20,184,166,0.4)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M0,200 Q200,100 400,200 T800,200" stroke="url(#lineGradient)" strokeWidth="2" fill="none" className="animate-connection-1" />
-          <path d="M0,400 Q300,300 600,400 T1200,400" stroke="url(#lineGradient)" strokeWidth="2" fill="none" className="animate-connection-2" />
-          <path d="M0,600 Q400,500 800,600 T1600,600" stroke="url(#lineGradient)" strokeWidth="2" fill="none" className="animate-connection-3" />
-        </svg>
-      </div>
-      
-      {/* Data flow particles - professional */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(15)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400 shadow-lg shadow-cyan-400/50 animate-data-flow"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 8}s`,
-              animationDuration: `${8 + Math.random() * 4}s`,
-            }}
-          />
-        ))}
-      </div>
-      
-      <PageIllustration />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 z-10">
-        <div className="pb-12 pt-32 md:pb-20 md:pt-40">
-          <div className="pb-12 text-center md:pb-16">
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-gradient-to-r from-blue-500/15 via-cyan-500/15 to-teal-500/15 backdrop-blur-sm px-6 py-2.5 shadow-xl shadow-cyan-500/10 hover:shadow-cyan-500/30 hover:scale-105 hover:border-cyan-400/50 transition-all duration-500" data-aos="zoom-y-out">
-              <svg className="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span className="text-sm font-semibold bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">Trusted BPO Partner Since 2012</span>
+
+      {/* Content - Split Layout */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[85vh] py-20">
+          
+          {/* Left Column - Content */}
+          <div className="space-y-8 lg:space-y-10">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 backdrop-blur-sm">
+              <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
+              <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">AI-Powered Talent Acquisition</span>
             </div>
-            <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl" data-aos="zoom-y-out" data-aos-delay={150}>
-              <span className="bg-gradient-to-r from-blue-300 via-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent bg-[length:200%_200%] animate-gradient-shift">
-                Accelerate Your
-              </span>
-              <br className="max-lg:hidden" />
-              <span className="bg-gradient-to-r from-gray-100 via-blue-50 to-cyan-50 bg-clip-text text-transparent">Business Growth</span>
-            </h1>
-            <div className="mx-auto max-w-3xl">
-              <p className="mb-8 text-lg text-gray-200 leading-relaxed" data-aos="zoom-y-out" data-aos-delay={300}>
-                Our proven methods and experienced team will take your business to the next level.
-              </p>
-              <div className="relative" data-aos="zoom-y-out" data-aos-delay={450}>
-                <div className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center gap-4">
-                  <a className="group btn mb-4 w-full bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 text-white shadow-xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300 sm:mb-0 sm:w-auto px-8 py-3.5 rounded-xl font-semibold relative overflow-hidden" href="tel:12092514546">
-                    <span className="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
-                    <span className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent)] translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></span>
-                    <span className="relative inline-flex items-center gap-2">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+
+            {/* Main Heading - Large and Bold */}
+            <div className="space-y-4">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.95] tracking-tight">
+                <span className="block text-white">Where</span>
+                <span className="block bg-gradient-to-r from-indigo-400 via-purple-400 to-violet-400 bg-clip-text text-transparent">
+                  Minds Meet
+                </span>
+                <span className="block text-white">Opportunity</span>
+              </h1>
+            </div>
+
+            {/* Description */}
+            <p className="text-lg sm:text-xl text-gray-400 leading-relaxed max-w-xl font-light">
+              Intelligent talent acquisition powered by AI. We connect exceptional minds with transformative opportunities—globally, rapidly, and with precision.
+            </p>
+
+            {/* CTA Buttons - Horizontal Stack */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <a 
+                href="/contact" 
+                className="group relative px-8 py-4 bg-white text-black font-bold rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/50"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  Find Your Talent
+                  <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </a>
+              <a 
+                href="/about-1" 
+                className="px-8 py-4 border-2 border-gray-700 text-white font-bold rounded-lg hover:border-indigo-500 hover:text-indigo-400 transition-all duration-300 hover:scale-105"
+              >
+                Learn More
+              </a>
+            </div>
+
+            {/* Stats Row - Inline */}
+            <div className="flex items-center gap-8 pt-8 border-t border-gray-800">
+              <div>
+                <div className="text-3xl font-black text-white">5,000+</div>
+                <div className="text-sm text-gray-500 font-medium">Talent Placed</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-white">80+</div>
+                <div className="text-sm text-gray-500 font-medium">Countries</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-white">99%</div>
+                <div className="text-sm text-gray-500 font-medium">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column - Visual Element */}
+          <div className="relative hidden lg:block">
+            {/* Large floating card */}
+            <div className="relative">
+              {/* Main card */}
+              <div className="relative bg-gradient-to-br from-slate-900/90 to-slate-950/90 backdrop-blur-xl rounded-3xl p-8 border border-gray-800 shadow-2xl">
+                {/* Glow effect */}
+                <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 rounded-3xl opacity-20 blur-xl"></div>
+                
+                {/* Content inside card */}
+                <div className="relative z-10 space-y-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                       </svg>
-                      1(209)-251-4546
-                      <span className="ml-1 tracking-normal text-cyan-200 transition-transform group-hover:translate-x-1">→</span>
-                    </span>
-                  </a>
-                  <a className="btn w-full bg-gradient-to-r from-slate-800/90 via-slate-700/90 to-slate-800/90 backdrop-blur-sm text-gray-100 border border-slate-600/50 shadow-xl hover:from-slate-700/90 hover:via-slate-600/90 hover:to-slate-700/90 hover:scale-105 hover:border-cyan-500/50 transition-all duration-300 sm:w-auto px-8 py-3.5 rounded-xl font-semibold relative overflow-hidden group" href="/contact">
-                    <span className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
-                    <span className="relative">Get Started Today</span>
-                  </a>
+                    </div>
+                    <div>
+                      <div className="text-white font-bold text-lg">AI Matching Engine</div>
+                      <div className="text-gray-400 text-sm">Real-time talent analysis</div>
+                    </div>
+                  </div>
+                  
+                  {/* Progress bars */}
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-400">Match Accuracy</span>
+                        <span className="text-indigo-400 font-semibold">98%</span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style={{ width: '98%' }}></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-400">Response Time</span>
+                        <span className="text-purple-400 font-semibold">2.4s</span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-purple-500 to-violet-500 rounded-full" style={{ width: '85%' }}></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-400">Global Coverage</span>
+                        <span className="text-violet-400 font-semibold">80+</span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full" style={{ width: '100%' }}></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+
+              {/* Floating elements */}
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-2xl border border-indigo-500/30 backdrop-blur-sm rotate-12 animate-pulse"></div>
+              <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-gradient-to-br from-purple-500/20 to-violet-500/20 rounded-2xl border border-purple-500/30 backdrop-blur-sm -rotate-12 animate-pulse" style={{ animationDelay: '1s' }}></div>
             </div>
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 via-cyan-500/30 to-transparent"></div>
+
+      {/* Bottom gradient fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
     </section>
   );
 }

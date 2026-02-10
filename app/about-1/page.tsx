@@ -7,54 +7,46 @@ import Footer from "@/components/ui/footer";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-const doctorImages = [
-  "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/BRIAN%20%20GANS%20M.D..PNG/:/rs=w:1300,h:800",
-  "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/Antoinette%20Alugbue%2C%20M.D.PNG/:/rs=w:1300,h:800",
-  "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/drRichard%20Fruehling%2C%20MD.PNG/:/rs=w:1300,h:800",
-  "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/PAUL%20ANDREW%20FABELA%20M.D.PNG/:/rs=w:1300,h:800",
-  "https://img1.wsimg.com/isteam/ip/1d13db98-d41c-4037-8855-9a24abfecdfa/SHUNTARO%20SHINADA%20M.D.PNG/:/rs=w:1300,h:800"
-];
-
 const aboutSections = [
   {
     id: 1,
-    title: "IN-CALL OUTSOURCING AT A GLANCE",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-5 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-      </svg>
-    ),
-    content: "In-Call Outsourcing (ICO) is an office-based contact center and business process outsourcing (BPO) company, located in Cairo, Egypt. & verified in Wyoming, USA. With wide-ranging and longstanding experience of 12 years in aiding businesses thrive through effective communication and unparalleled customer engagement. We specialize in delivering tailored telemarketing solutions that drive sales, enhance brand reputation, and foster long-lasting customer relationships."
-  },
-  {
-    id: 2,
-    title: "In-Call Outsourcing's Approach",
+    title: "NOUZEX AT A GLANCE",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
       </svg>
     ),
-    content: "At ICO, we understand that every interaction counts, each phone call has the potential to make a significant impact on your bottom line and the significance of connecting with your target audience in a meaningful way. Our team of highly skilled and trained telemarketing professionals possess the expertise and passion to deliver extraordinary results. We go beyond simply making calls; we strive to create valuable connections, convert leads into real customers, and maximize your business growth."
+    content: "NOUZEX—derived from the Latin word for 'mind'—is a premier AI-powered talent acquisition company dedicated exclusively to connecting exceptional minds with transformative opportunities. We operate as a specialized recruitment platform that leverages cutting-edge artificial intelligence to revolutionize how organizations discover and engage top-tier talent. Our global presence spans Egypt, USA, UK, Canada, Philippines, Pakistan, and beyond, enabling us to serve clients across diverse industries with precision, speed, and unparalleled expertise. Through our advanced AI-driven matching algorithms, we transcend traditional hiring methodologies, ensuring rapid, precise talent placement that aligns perfectly with organizational needs and candidate aspirations."
   },
   {
-    id: 3,
-    title: "Discover The Difference",
+    id: 2,
+    title: "Our Approach to Talent Acquisition",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
       </svg>
     ),
-    content: "What sets us apart is our deep understanding of the customer-centric approach, we take the time to conclude your unique business objectives, target market, and specific requirements. This enables us to design customized telemarketing campaigns that align perfectly with your goals, such as appointment setting, market research, or customer surveys, we have the knowledge and resources to deliver exceptional results."
+    content: "At NOUZEX, we recognize that every hire represents a strategic investment in organizational success. Our sophisticated AI-powered systems conduct comprehensive analysis across multiple dimensions: technical competencies, professional experience, cultural alignment, career trajectory, and long-term potential. We maintain an extensive, continuously updated global database of pre-vetted professionals ready for immediate placement consideration. Beyond surface-level qualifications, our proprietary algorithms assess organizational fit, growth potential, and strategic alignment, ensuring placements that deliver sustained value for both employers and employees. Our approach combines machine learning precision with human expertise, creating a seamless recruitment experience that accelerates time-to-hire while maintaining exceptional quality standards."
+  },
+  {
+    id: 3,
+    title: "What Sets Us Apart",
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+      </svg>
+    ),
+    content: "NOUZEX distinguishes itself through our singular focus on intelligent talent acquisition and our mastery of cross-industry recruitment. Our platform represents the convergence of advanced AI technology, deep market intelligence, and strategic talent consulting. We excel across diverse sectors—from technology and finance to healthcare, manufacturing, and beyond—adapting our methodologies to meet unique organizational requirements. Our comprehensive approach includes data-driven candidate insights, predictive analytics for placement success, and strategic workforce planning support. We provide organizations with actionable intelligence that informs smarter hiring decisions, significantly reducing time-to-hire while dramatically improving placement success rates and long-term retention."
   },
   {
     id: 4,
-    title: "Why ICO?",
+    title: "Why NOUZEX?",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    content: "Choosing ICO over others means choosing a telemarketing partner that prioritizes your success and work hand in hand with you to create customized telemarketing solutions that make a real impact since our motto in life is \"Your Efforts Are Always Appreciated\"."
+    content: "Choosing NOUZEX means partnering with a talent acquisition leader that understands the strategic impact of exceptional hiring. We recognize that unfilled positions represent significant opportunity costs, while the right hire delivers exponential value to organizational growth and innovation. Our commitment extends beyond transactional placements—we build enduring partnerships between exceptional talent and forward-thinking organizations, ensuring mutual success and long-term alignment. Our motto, \"Where Minds Meet Opportunity,\" reflects our core belief that every professional connection has the potential to transform careers and drive organizational excellence. We deliver rapid, intelligent recruitment solutions characterized by excellence, precision, and measurable performance outcomes."
   }
 ];
 
@@ -66,7 +58,7 @@ const coreValues = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     ),
-    description: "We are coming to be the leading telemarketing company specializing in providing customer services for durable medical equipment (DME), solar panels, real estate, and appointments setting. We are dedicated to connecting businesses with high-quality leads that drive development and success."
+    description: "To revolutionize global talent acquisition by connecting exceptional minds with transformative opportunities through AI-powered intelligence. We are dedicated to empowering organizations with rapid access to world-class talent while enabling professionals to discover roles that align perfectly with their expertise, values, and career aspirations. Our mission is to make exceptional hiring accessible, efficient, and strategically impactful."
   },
   {
     title: "Our Vision",
@@ -76,7 +68,7 @@ const coreValues = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
       </svg>
     ),
-    description: "ICO revolutionizes the telemarketing industry by utilizing innovative strategies and cutting-edge technology. We envisage a future where businesses can rely on our expertise to generate targeted leads, develop customer relationships, and achieve sustainable growth."
+    description: "To become the world's most trusted AI-powered talent acquisition platform, recognized globally for our precision, innovation, and unwavering commitment to building meaningful, long-term connections between organizations and exceptional professionals. We envision a future where talent acquisition is intelligent, efficient, and strategically focused on creating sustained value for both employers and employees."
   },
   {
     title: "Our Goal",
@@ -85,48 +77,60 @@ const coreValues = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
       </svg>
     ),
-    description: "Our goal is to provide customer services that exceed our clients' expectations. We aim to consistently deliver qualified leads that convert into loyal customers, helping businesses thrive in the competitive marketplace. On top of that, we always concentrate on developing the relationships between our projects' managers, leaders and employees, and yes we have been influencing whoever passes through our organization."
+    description: "To consistently exceed expectations by delivering rapid, intelligent talent placement across all industries and geographic regions. We aim to revolutionize hiring efficiency by reducing time-to-hire, elevating placement success rates, and providing strategic insights that enable organizations to make data-driven workforce decisions. Our goal is to be the trusted partner that organizations rely upon to discover and secure perfect talent, every single time."
   }
 ];
 
 const principles = [
   {
-    title: "Transparency",
+    title: "AI-Powered Intelligence",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
       </svg>
     ),
-    description: "We believe in open and transparent communication with our clients. Throughout the engagement, we provide regular updates, insightful reports, and clear insights into the progress and performance of your products pipeline and appointment setting campaigns."
+    description: "We leverage cutting-edge artificial intelligence and machine learning technologies to analyze skills, experience, and potential far beyond traditional resume screening. Our intelligent systems employ advanced algorithms to ensure precise candidate-role matching, dramatically reducing time-to-hire while significantly improving placement success rates and long-term retention."
   },
   {
-    title: "Results-driven",
+    title: "Global Reach, Local Precision",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    description: "Our extreme concentration is on delivering measurable results for our clients. We have a proven track record of helping businesses achieve increased conversions, higher sales volumes, and improved ROI through our customer services strategies and numerous numbers of appointment setting strategies."
+    description: "Our global network spans multiple continents, serving clients from Egypt, USA, UK, Canada, Philippines, Pakistan, and beyond. We combine deep local market intelligence with international best practices, ensuring that the right talent is identified and placed regardless of geographic boundaries, while respecting cultural nuances and regional requirements."
   },
   {
-    title: "Responsiveness",
+    title: "Cross-Industry Expertise",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
       </svg>
     ),
-    description: "We aim to build long-term partnerships with our clients. We strive to become a trusted extension of your team, working collaboratively to achieve your for customer services, and appointment setting objectives in the DME, solar, real estate sectors, and etc.."
+    description: "Our expertise transcends industry boundaries, enabling us to source exceptional talent for technology, finance, healthcare, manufacturing, and countless other sectors. We adapt our recruitment strategies to meet unique organizational needs, understanding industry-specific requirements and finding the perfect talent match regardless of sector complexity."
   },
   {
-    title: "Solid Alliance",
+    title: "Commitment to Excellence",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    description: "We operate with the utmost integrity and strictly adhere to industry regulations and ethical practices. Our processes comply with DNC (Do Not Call) lists and privacy policies, ensuring that our practices are conducted ethically and legally."
+    description: "Precision, professionalism, and performance excellence guide every placement we facilitate. We build enduring relationships between exceptional talent and forward-thinking organizations, ensuring long-term success, mutual growth, and strategic alignment. Our commitment extends beyond the placement—we partner with organizations to optimize their talent acquisition strategies and maximize hiring outcomes."
   }
+];
+
+const countries = [
+  { name: "Egypt", code: "EG" },
+  { name: "USA", code: "US" },
+  { name: "UK", code: "GB" },
+  { name: "Canada", code: "CA" },
+  { name: "Philippines", code: "PH" },
+  { name: "Pakistan", code: "PK" },
+  { name: "UAE", code: "AE" },
+  { name: "India", code: "IN" },
+  { name: "Germany", code: "DE" },
+  { name: "Australia", code: "AU" },
 ];
 
 export default function About() {
@@ -137,7 +141,6 @@ export default function About() {
   };
 
   useEffect(() => {
-    // Delay to ensure DOM is fully loaded
     const timer = setTimeout(() => {
       AOS.init({
         once: true,
@@ -145,15 +148,12 @@ export default function About() {
         duration: 700,
         easing: "ease-out-cubic",
       });
-      // Force refresh after initialization
       AOS.refresh();
-      // Additional refresh after a short delay to catch any late-loading elements
       setTimeout(() => {
         AOS.refresh();
       }, 100);
     }, 50);
 
-    // Also refresh on window load
     const handleLoad = () => {
       AOS.refresh();
     };
@@ -170,65 +170,72 @@ export default function About() {
       <Header />
       <main className="grow">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 via-indigo-950 to-slate-950"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_70%)]"></div>
+        <section className="relative min-h-[60vh] flex items-center pt-32 pb-20 overflow-hidden bg-black">
+          <div className="absolute inset-0">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+          </div>
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 w-full">
             <div className="text-center" data-aos="zoom-y-out">
               <h1 className="mb-6 text-5xl font-bold md:text-6xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                  About Us
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 via-violet-300 to-indigo-400 bg-clip-text text-transparent">
+                  About NOUZEX
                 </span>
               </h1>
               <p className="mx-auto max-w-3xl text-lg text-gray-300 font-medium leading-relaxed">
-                12 years of excellence in business process outsourcing and telemarketing services, empowering 10,000+ clients across multiple industries nationwide
+                Pioneering the future of talent acquisition through intelligent AI-powered matching. We transcend traditional hiring methodologies by connecting exceptional minds with transformative opportunities—globally, rapidly, and with unprecedented precision.
               </p>
             </div>
           </div>
         </section>
 
-        {/* About Sections - Accordion Style */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 via-blue-950/20 to-slate-950">
+        {/* About Sections - Modern Accordion Style */}
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="space-y-6">
+            <div className="space-y-4">
               {aboutSections.map((section, index) => (
                 <div
                   key={section.id}
-                  className="group rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-2xl shadow-black/50 overflow-hidden transition-all duration-500 hover:border-cyan-500/50 hover:shadow-cyan-500/20"
+                  className="group relative bg-slate-900/50 border border-gray-800 rounded-xl overflow-hidden transition-all duration-500 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10"
                   data-aos="fade-up"
                   data-aos-delay={index * 100}
                 >
+                  {/* Accent line on hover */}
+                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 via-purple-500 to-violet-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  
                   <button
                     onClick={() => toggleSection(section.id)}
-                    className="w-full p-6 md:p-8 flex items-center justify-between text-left hover:bg-slate-800/50 transition-colors"
+                    className="w-full p-6 md:p-8 flex items-center justify-between text-left hover:bg-slate-800/30 transition-colors relative"
                   >
                     <div className="flex items-center gap-4 flex-1">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/25 to-cyan-500/25 border border-blue-500/30 flex items-center justify-center text-cyan-400 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shadow-lg group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300">
                         {section.icon}
                       </div>
-                      <h2 className="text-2xl font-bold text-gray-50 group-hover:text-cyan-400 transition-colors">
+                      <h2 className="text-xl md:text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
                         {section.title}
                       </h2>
                     </div>
-                    <div className="ml-4">
-                      <svg
-                        className={`w-6 h-6 text-cyan-400 transition-transform duration-300 ${openSection === section.id ? 'rotate-180' : ''}`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
+                    <div className="ml-4 flex items-center gap-3">
+                      <div className={`w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center transition-all duration-300 ${openSection === section.id ? 'bg-indigo-500/20 border-indigo-500/40' : ''}`}>
+                        <svg
+                          className={`w-5 h-5 text-indigo-400 transition-transform duration-300 ${openSection === section.id ? 'rotate-180' : ''}`}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
                     </div>
                   </button>
 
                   <div
                     className={`overflow-hidden transition-all duration-500 ${
-                      openSection === section.id ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                      openSection === section.id ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                   >
-                    <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0">
-                      <p className="text-base leading-relaxed text-gray-300 font-medium">
+                    <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0 border-t border-gray-800">
+                      <p className="text-base leading-relaxed text-gray-300 font-medium pt-4">
                         {section.content}
                       </p>
                     </div>
@@ -240,11 +247,11 @@ export default function About() {
         </section>
 
         {/* Core Values Section */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 to-blue-950/20">
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="text-center mb-12" data-aos="zoom-y-out">
               <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent">
                   Who We Are
                 </span>
               </h2>
@@ -254,14 +261,14 @@ export default function About() {
               {coreValues.map((value, index) => (
                 <div
                   key={index}
-                  className="group p-8 rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-300 hover:scale-105"
+                  className="group p-8 rounded-2xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-indigo-500/50 hover:shadow-indigo-500/20 transition-all duration-300 hover:scale-105"
                   data-aos="zoom-y-out"
                   data-aos-delay={index * 100}
                 >
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/25 to-cyan-500/25 border border-blue-500/30 flex items-center justify-center text-cyan-400 mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     {value.icon}
                   </div>
-                  <h3 className="mb-4 text-xl font-bold text-cyan-400 group-hover:text-cyan-300 transition-colors">
+                  <h3 className="mb-4 text-xl font-bold text-indigo-400 group-hover:text-indigo-300 transition-colors">
                     {value.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-gray-300 font-medium">
@@ -274,11 +281,11 @@ export default function About() {
         </section>
 
         {/* Principles Section */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 via-blue-950/20 to-slate-950">
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="text-center mb-12" data-aos="zoom-y-out">
               <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent">
                   Our Principles
                 </span>
               </h2>
@@ -288,16 +295,16 @@ export default function About() {
               {principles.map((principle, index) => (
                 <div
                   key={index}
-                  className="group p-6 rounded-xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-300 hover:scale-105"
+                  className="group p-6 rounded-xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-indigo-500/50 hover:shadow-indigo-500/20 transition-all duration-300 hover:scale-105"
                   data-aos="fade-up"
                   data-aos-delay={index * 50}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/25 to-cyan-500/25 border border-blue-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
                       {principle.icon}
                     </div>
                     <div className="flex-1">
-                      <h3 className="mb-3 text-lg font-bold text-cyan-400 group-hover:text-cyan-300 transition-colors">
+                      <h3 className="mb-3 text-lg font-bold text-indigo-400 group-hover:text-indigo-300 transition-colors">
                         {principle.title}
                       </h3>
                       <p className="text-sm leading-relaxed text-gray-300 font-medium">
@@ -311,40 +318,49 @@ export default function About() {
           </div>
         </section>
 
-        {/* Doctors Gallery Section */}
-        <section className="relative py-20 bg-gradient-to-b from-slate-950 to-blue-950/20">
+        {/* Global Presence Section with Flags */}
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="text-center mb-12" data-aos="zoom-y-out">
               <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
-                  Trusted by Healthcare Professionals
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent">
+                  Global Talent Network
                 </span>
               </h2>
               <p className="text-lg text-gray-400 font-medium">
-                WE HAVE DEALT WITH OVER 10,000 DOCTORS' OFFICES IN USA
+                Serving clients and connecting exceptional talent across the globe
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-              {doctorImages.map((image, index) => (
+              {countries.map((country, index) => (
                 <div
                   key={index}
-                  className="group relative aspect-square overflow-hidden rounded-xl bg-slate-800 border border-slate-700/50 shadow-xl hover:border-cyan-500/50 hover:shadow-cyan-500/20 transition-all duration-300 hover:scale-105"
+                  className="group relative p-6 rounded-xl bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-slate-700/50 shadow-xl hover:border-indigo-500/50 hover:shadow-indigo-500/20 transition-all duration-300 hover:scale-105 text-center overflow-hidden"
                   data-aos="zoom-y-out"
-                  data-aos-delay={index * 100}
+                  data-aos-delay={index * 50}
                 >
-                  <Image
-                    src={image}
-                    alt={`Doctor ${index + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    unoptimized
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400"%3E%3Crect fill="%231e293b" width="400" height="400"/%3E%3C/svg%3E';
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  {/* Gradient overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-purple-500/5 to-violet-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  <div className="relative z-10">
+                    {/* Simple Location Icon */}
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300">
+                      <svg className="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    
+                    {/* Country Name */}
+                    <h3 className="text-xl font-bold text-gray-50 group-hover:text-indigo-400 transition-colors mb-1">
+                      {country.name}
+                    </h3>
+                    
+                    {/* Country Code */}
+                    <p className="text-xs text-indigo-400/70 font-semibold uppercase tracking-widest">
+                      {country.code}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -352,20 +368,20 @@ export default function About() {
         </section>
 
         {/* CTA Section */}
-        <section className="relative py-20 bg-gradient-to-br from-blue-950/30 via-indigo-950/30 to-slate-950">
+        <section className="relative py-20 bg-black">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
             <div data-aos="zoom-y-out">
               <h2 className="mb-6 text-4xl font-bold md:text-5xl">
-                <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-violet-300 bg-clip-text text-transparent">
                   Partner With Us Today
                 </span>
               </h2>
               <p className="mb-8 text-lg text-gray-300 font-medium leading-relaxed">
-                Experience the difference that 12 years of expertise and dedication can make for your business
+                Experience the transformative difference that AI-powered intelligence and global reach can make for your talent acquisition strategy
               </p>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/50 hover:scale-105 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/50 hover:scale-105 transition-all duration-300"
               >
                 Get In Touch
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

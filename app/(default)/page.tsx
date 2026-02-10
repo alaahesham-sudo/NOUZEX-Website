@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Home - In-Call Outsourcing LLC",
-  description: "Accelerate Your Business Growth - Our proven methods and experienced team will take your business to the next level.",
+  title: "Home - NOUZEX | Where Minds Meet Opportunity",
+  description: "Pure talent acquisition powered by AI. We connect the right minds with the right opportunities—fast, intelligent, and globally.",
 };
 
 import Hero from "@/components/hero-home";
